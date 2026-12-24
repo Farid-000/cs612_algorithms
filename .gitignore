@@ -1,0 +1,33 @@
+# Build
+build/
+build-debug/
+build-release/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Generated datasets and experiment outputs
+datasets/generated/**
+!datasets/generated/.gitkeep
+results/raw/**
+!results/raw/.gitkeep
+!results/raw/README.md
+results/processed/**
+!results/processed/.gitkeep
+!results/processed/README.md
+results/plots/**
+!results/plots/.gitkeep
+!results/plots/README.md
+
+# Editor / OS
+.DS_Store
+*.swp
+.idea/
+.vscode/

@@ -1,0 +1,1 @@
+run_id,timestamp_utc,algorithm,instance_id,instance_family,metric_status,n,seed,repetition,run_order,runtime_ms,memory_bytes,memory_measurement_method,measurement_scope,tour_cost,optimal_cost,reference_method,lower_bound,lower_bound_method,approximation_ratio,optimality_gap_percent,status,validation_ok,compiler,build_type,environment_file,error_message

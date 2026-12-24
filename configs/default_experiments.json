@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "description": "Default comparative campaign. Exact solvers are limited to small n. Heuristic and approximation methods may run on larger instances. This file contains configuration only, not measurements.",
+  "families": ["uniform_metric", "clustered_metric", "grid_metric", "engineered_non_metric"],
+  "sizes": [5, 8, 10, 12, 15, 20, 25, 50],
+  "seeds": [1, 2, 3],
+  "algorithms": ["brute_force", "held_karp", "mst_double_tree", "nearest_neighbor"],
+  "repetitions": 5,
+  "warmup": 1,
+  "order_seed": 20261224,
+  "tolerance": 1e-9,
+  "held_karp_memory_budget_bytes": 1073741824,
+  "default_timeout_ms": 30000,
+  "dataset_root": "datasets/generated",
+  "generator": {
+    "square_size": 1000.0
+  },
+  "algorithm_limits": {
+    "brute_force": {"max_n": 11, "timeout_ms": 30000},
+    "held_karp": {"max_n": 18, "timeout_ms": 60000},
+    "mst_double_tree": {"max_n": 250, "timeout_ms": 30000},
+    "nearest_neighbor": {"max_n": 250, "timeout_ms": 30000}
+  }
+}
