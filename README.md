@@ -128,8 +128,6 @@ Generate one instance:
 Supported families:
 
 - `uniform_metric`
-- `clustered_metric`
-- `grid_metric`
 - `engineered_non_metric`
 
 Batch generation:

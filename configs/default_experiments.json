@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "description": "Default comparative campaign. Exact solvers are limited to small n. Heuristic and approximation methods may run on larger instances. This file contains configuration only, not measurements.",
-  "families": ["uniform_metric", "clustered_metric", "grid_metric", "engineered_non_metric"],
+  "families": ["uniform_metric", "engineered_non_metric"],
   "sizes": [5, 8, 10, 12, 15, 20, 25, 50],
   "seeds": [1, 2, 3],
   "algorithms": ["brute_force", "held_karp", "mst_double_tree", "nearest_neighbor"],

@@ -35,7 +35,7 @@ void print_help() {
         << "  routeopt info\n"
         << "  routeopt help\n"
         << "\nAlgorithms: brute_force, held_karp, mst_double_tree, nearest_neighbor\n"
-        << "Families: uniform_metric, clustered_metric, grid_metric, engineered_non_metric\n";
+        << "Families: uniform_metric, engineered_non_metric\n";
 }
 
 std::map<std::string, std::string> parse_flags(int argc, char** argv, int start) {
@@ -128,15 +128,6 @@ int cmd_generate(const std::map<std::string, std::string>& flags) {
     config.seed = static_cast<std::uint64_t>(std::stoull(require_flag(flags, "seed")));
     const std::string output = require_flag(flags, "output");
     config.square_size = std::stod(optional_flag(flags, "square-size", "1000"));
-    if (flags.count("clusters")) {
-        config.cluster_count = std::stoi(flags.at("clusters"));
-    }
-    if (flags.count("cluster-spread")) {
-        config.cluster_spread = std::stod(flags.at("cluster-spread"));
-    }
-    if (flags.count("grid-jitter")) {
-        config.grid_jitter = std::stod(flags.at("grid-jitter"));
-    }
 
     const auto instance = routeopt::generate_instance(config);
     routeopt::write_instance(instance, output);

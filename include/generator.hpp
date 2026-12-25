@@ -13,8 +13,6 @@ inline constexpr const char* kGeneratorVersion = "1.0";
 
 enum class InstanceFamily {
     UniformMetric,
-    ClusteredMetric,
-    GridMetric,
     EngineeredNonMetric
 };
 
@@ -23,9 +21,6 @@ struct GeneratorConfig {
     std::size_t n = 10;
     std::uint64_t seed = 42;
     double square_size = 1000.0;
-    int cluster_count = 0;          // 0 => automatic
-    double cluster_spread = 40.0;
-    double grid_jitter = 0.0;       // 0 => regular grid; >0 => irregular
     double violation_margin = 5.0;
 };
 

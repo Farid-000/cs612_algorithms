@@ -40,8 +40,6 @@ def generate_one(binary: Path, family: str, n: int, seed: int, output_dir: Path,
     ]
     if "square_size" in extra:
         cmd.extend(["--square-size", str(extra["square_size"])])
-    if extra.get("grid_jitter") is not None:
-        cmd.extend(["--grid-jitter", str(extra["grid_jitter"])])
     completed = subprocess.run(cmd, check=False, capture_output=True, text=True)
     if completed.returncode != 0:
         raise RuntimeError(
@@ -84,10 +82,12 @@ def main() -> int:
 
     families = families or [
         "uniform_metric",
-        "clustered_metric",
-        "grid_metric",
         "engineered_non_metric",
     ]
+    supported = {"uniform_metric", "engineered_non_metric"}
+    unknown = [family for family in families if family not in supported]
+    if unknown:
+        raise SystemExit(f"unsupported families: {', '.join(unknown)}")
     sizes = sizes or [5, 8, 10, 12, 15, 20, 25, 50, 100, 250, 500]
     seeds = seeds or [1, 2, 3]
 

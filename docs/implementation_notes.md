@@ -31,7 +31,7 @@ Engineered non-metric instances begin as Euclidean matrices and then inflate one
 
 ## Metric generation
 
-Uniform, clustered, and grid families are generated from 2D coordinates and Euclidean distances. The metric property is therefore obtained by construction, then rechecked with the O(n³) triangle test.
+Uniform metric instances are generated from 2D coordinates and Euclidean distances. The metric property is therefore obtained by construction, then rechecked with the O(n³) triangle test.
 
 ## Memory measurement limitation
 

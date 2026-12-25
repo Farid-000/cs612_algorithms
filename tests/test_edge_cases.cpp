@@ -77,7 +77,7 @@ int main() {
         GeneratorConfig cfg;
         cfg.n = 6;
         cfg.seed = 99;
-        cfg.family = InstanceFamily::ClusteredMetric;
+        cfg.family = InstanceFamily::UniformMetric;
         const auto inst = generate_instance(cfg);
         expect_all_valid(inst.matrix);
     }

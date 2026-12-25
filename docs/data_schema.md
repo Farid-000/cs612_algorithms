@@ -28,7 +28,7 @@ datasets/generated/<family>/n_<n>/seed_<seed>/
 | --- | --- |
 | `schema_version` | Instance metadata schema version |
 | `instance_id` | Stable identifier `<family>_n<n>_seed<seed>` |
-| `family` | `uniform_metric`, `clustered_metric`, `grid_metric`, or `engineered_non_metric` |
+| `family` | `uniform_metric` or `engineered_non_metric` |
 | `n` | Number of locations |
 | `seed` | Deterministic generator seed |
 | `metric_status` | `metric_by_construction` or `non_metric_engineered` |

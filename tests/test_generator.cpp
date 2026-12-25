@@ -27,8 +27,6 @@ bool matrices_equal(const DistanceMatrix& a, const DistanceMatrix& b, double tol
 int main() {
     const InstanceFamily families[] = {
         InstanceFamily::UniformMetric,
-        InstanceFamily::ClusteredMetric,
-        InstanceFamily::GridMetric,
         InstanceFamily::EngineeredNonMetric,
     };
 
@@ -69,6 +67,16 @@ int main() {
             threw = true;
         }
         CHECK(threw);
+    }
+
+    {
+        InstanceFamily family = InstanceFamily::UniformMetric;
+        CHECK(parse_family("uniform_metric", family));
+        CHECK(family == InstanceFamily::UniformMetric);
+        CHECK(parse_family("engineered_non_metric", family));
+        CHECK(family == InstanceFamily::EngineeredNonMetric);
+        CHECK(!parse_family("clustered_metric", family));
+        CHECK(!parse_family("grid_metric", family));
     }
 
     return testfw::report("test_generator");

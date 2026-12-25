@@ -49,58 +49,6 @@ std::vector<Coord> uniform_coords(const GeneratorConfig& config, std::mt19937_64
     return coords;
 }
 
-std::vector<Coord> clustered_coords(const GeneratorConfig& config, std::mt19937_64& rng) {
-    const int clusters = config.cluster_count > 0
-                             ? config.cluster_count
-                             : std::max(2, static_cast<int>(std::lround(std::sqrt(static_cast<double>(config.n)))));
-    std::uniform_real_distribution<double> center_dist(0.0, config.square_size);
-    std::normal_distribution<double> offset(0.0, config.cluster_spread);
-
-    std::vector<Coord> centers;
-    centers.reserve(static_cast<std::size_t>(clusters));
-    for (int c = 0; c < clusters; ++c) {
-        centers.emplace_back(center_dist(rng), center_dist(rng));
-    }
-
-    std::vector<Coord> coords;
-    coords.reserve(config.n);
-    for (std::size_t i = 0; i < config.n; ++i) {
-        const Coord& center = centers[i % centers.size()];
-        coords.emplace_back(center.first + offset(rng), center.second + offset(rng));
-    }
-    return coords;
-}
-
-std::vector<Coord> grid_coords(const GeneratorConfig& config, std::mt19937_64& rng) {
-    const std::size_t n = config.n;
-    std::size_t side = 1;
-    while (side * side < n) {
-        ++side;
-    }
-
-    std::vector<Coord> lattice;
-    lattice.reserve(side * side);
-    const double spacing = (side <= 1) ? 0.0 : config.square_size / static_cast<double>(side - 1);
-    for (std::size_t r = 0; r < side; ++r) {
-        for (std::size_t c = 0; c < side; ++c) {
-            lattice.emplace_back(static_cast<double>(c) * spacing,
-                                 static_cast<double>(r) * spacing);
-        }
-    }
-
-    std::shuffle(lattice.begin(), lattice.end(), rng);
-    lattice.resize(n);
-
-    if (config.grid_jitter > 0.0) {
-        std::uniform_real_distribution<double> jitter(-config.grid_jitter, config.grid_jitter);
-        for (auto& p : lattice) {
-            p.first += jitter(rng);
-            p.second += jitter(rng);
-        }
-    }
-    return lattice;
-}
-
 void force_triangle_violation(DistanceMatrix& dist, double margin, MetricCheckResult& check) {
     const std::size_t n = dist.size();
     if (n < 3) {
@@ -133,8 +81,6 @@ std::string make_instance_id(const std::string& family, std::size_t n, std::uint
 std::string family_to_string(InstanceFamily family) {
     switch (family) {
         case InstanceFamily::UniformMetric: return "uniform_metric";
-        case InstanceFamily::ClusteredMetric: return "clustered_metric";
-        case InstanceFamily::GridMetric: return "grid_metric";
         case InstanceFamily::EngineeredNonMetric: return "engineered_non_metric";
     }
     return "unknown";
@@ -143,14 +89,6 @@ std::string family_to_string(InstanceFamily family) {
 bool parse_family(const std::string& name, InstanceFamily& family) {
     if (name == "uniform_metric") {
         family = InstanceFamily::UniformMetric;
-        return true;
-    }
-    if (name == "clustered_metric") {
-        family = InstanceFamily::ClusteredMetric;
-        return true;
-    }
-    if (name == "grid_metric") {
-        family = InstanceFamily::GridMetric;
         return true;
     }
     if (name == "engineered_non_metric") {
@@ -186,10 +124,6 @@ GeneratedInstance generate_instance(const GeneratorConfig& config) {
 
     if (config.family == InstanceFamily::UniformMetric) {
         instance.coordinates = uniform_coords(config, rng);
-    } else if (config.family == InstanceFamily::ClusteredMetric) {
-        instance.coordinates = clustered_coords(config, rng);
-    } else if (config.family == InstanceFamily::GridMetric) {
-        instance.coordinates = grid_coords(config, rng);
     } else {
         throw std::runtime_error("unknown instance family");
     }

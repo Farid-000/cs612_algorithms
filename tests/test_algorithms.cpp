@@ -37,18 +37,6 @@ int main() {
 
     {
         GeneratorConfig cfg;
-        cfg.family = InstanceFamily::GridMetric;
-        cfg.n = 9;
-        cfg.seed = 3;
-        const auto inst = generate_instance(cfg);
-        CHECK(check_triangle_inequality(inst.matrix).is_metric);
-        const auto bf = brute_force(inst.matrix);
-        const auto mst = mst_double_tree(inst.matrix);
-        CHECK(mst.total_cost <= 2.0 * bf.total_cost + 1e-8);
-    }
-
-    {
-        GeneratorConfig cfg;
         cfg.family = InstanceFamily::EngineeredNonMetric;
         cfg.n = 6;
         cfg.seed = 11;

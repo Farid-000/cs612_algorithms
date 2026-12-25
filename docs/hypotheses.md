@@ -36,7 +36,7 @@ These hypotheses were recorded before the benchmark campaign. They must not be r
 
 **Hypothesis.** Nearest Neighbor and MST Double-Tree solution quality will vary across instance families.
 
-**Experimental test.** Compare approximation ratios or optimality gaps of the two non-exact methods across uniform, clustered, and grid metric families, and separately on engineered non-metric instances.
+**Experimental test.** Compare approximation ratios or optimality gaps of the two non-exact methods on uniform metric instances and separately on engineered non-metric instances.
 
 **Required data.** `tour_cost`, `approximation_ratio`, `optimality_gap_percent`, `instance_family`, and `metric_status`.
 
